@@ -351,10 +351,10 @@ final class Stream extends AbstractStream
     {
         return dataset_sort($this, $comparator, $byKeys);
     }
-    
+
     /**
      * Applies switchMap operator on current stream.
-     * 
+     *
      * @template TInnerKey
      * @template TInnerValue
      *

@@ -65,7 +65,10 @@ final class Pairwise extends AbstractStream implements OperatorInterface
 
                 continue;
             }
-
+            /**
+             * @var TKey $previousKey
+             * @var TValue $previousValue
+             */
             yield [$previousKey, $key] => [$previousValue, $value];
 
             $previousKey   = $key;

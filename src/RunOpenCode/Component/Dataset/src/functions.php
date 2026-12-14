@@ -495,7 +495,7 @@ function sort(iterable $source, ?callable $comparator = null, bool $byKeys = fal
  * @template TInnerValue
  *
  * @param iterable<TKey, TValue>                                    $source Stream source to iterate over.
- * @param callable(TValue, TKey=): iterable<TInnerKey, TInnerValue> $mapper Mapper callable to transform each item.
+ * @param callable(TValue, TKey): iterable<TInnerKey, TInnerValue> $mapper Mapper callable to transform each item.
  *
  * @return Stream<TInnerKey, TInnerValue>
  *
@@ -503,9 +503,12 @@ function sort(iterable $source, ?callable $comparator = null, bool $byKeys = fal
  */
 function switch_map(iterable $source, callable $mapper): Stream
 {
-    return new Stream(
-        new Operator\SwitchMap($source, $mapper)
-    );
+    /**
+     * @var StreamInterface<TInnerKey, TInnerValue> $operator
+     */
+    $operator = new Operator\SwitchMap($source, $mapper);
+
+    return new Stream($operator);
 }
 
 /**
