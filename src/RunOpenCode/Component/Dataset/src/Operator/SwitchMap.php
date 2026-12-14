@@ -30,10 +30,10 @@ use RunOpenCode\Component\Dataset\Contract\OperatorInterface;
  * @template TInnerKey
  * @template TInnerValue
  *
- * @phpstan-type MapperCallable = callable(TValue, TKey=): iterable<TInnerKey, TInnerValue>
+ * @phpstan-type MapperCallable = callable(TValue, TKey): iterable<TInnerKey, TInnerValue>
  *
- * @extends AbstractStream<TKey, TValue>
- * @implements OperatorInterface<TKey, TValue>
+ * @extends AbstractStream<TInnerKey, TInnerValue>
+ * @implements OperatorInterface<TInnerKey, TInnerValue>
  */
 final class SwitchMap extends AbstractStream implements OperatorInterface
 {
